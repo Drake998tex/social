@@ -1,0 +1,108 @@
+@baseUrl = http://localhost:3000
+
+### GET /api/filters/metadata/1650305869815 - image metadata
+GET {{baseUrl}}/api/filters/metadata/1650305869815 HTTP/1.1
+
+### PATCH /api/filters - grayscale
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "grayscale"
+}
+
+### PATCH /api/filters - tint
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "tint",
+  "r": 255,
+  "g": 0,
+  "b": 0
+}
+
+### PATCH /api/filters - rotate
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "rotate",
+  "angle": 90
+}
+
+### PATCH /api/filters - resize
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "resize",
+  "width": 150,
+  "height": 97
+}
+
+### PATCH /api/filters - reformat png
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "reformat",
+  "format": "png"
+}
+
+### PATCH /api/filters - crop
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "crop",
+  "width": 200,
+  "height": 200,
+  "left": 20,
+  "top": 20
+}
+
+### PATCH /api/filters - flip
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "flip"
+}
+
+### PATCH /api/filters - flop
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "flop"
+}
+
+### PATCH /api/filters - negate
+PATCH {{baseUrl}}/api/filters HTTP/1.1
+Content-Type: application/json
+
+{
+  "id": 1713264395460,
+  "lastChange": "negate"
+}
+
+### GET /api/getimage/1681671564412 - original image file
+GET {{baseUrl}}/api/getimage/1681671564412 HTTP/1.1
+
+### GET /api/getimage/1681671564412/filter/tint - filtered image file
+GET {{baseUrl}}/api/getimage/1681671564412/filter/tint HTTP/1.1
+
+### GET /api/getimage/1713096700137/filter/crop - filtered image file
+GET {{baseUrl}}/api/getimage/1713096700137/filter/crop HTTP/1.1
+
+### GET /api/getimage/1713096700137/filter/resize - filtered image file
+GET {{baseUrl}}/api/getimage/1713096700137/filter/resize HTTP/1.1

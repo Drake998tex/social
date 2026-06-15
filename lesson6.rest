@@ -1,0 +1,80 @@
+@baseUrl = http://127.0.0.1:3000
+@userEmail = dareks55@tl.krakow.pl
+@userPassword = password
+
+### Krok 1 - rejestracja usera
+# @name registerRequest
+POST {{baseUrl}}/api/user/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Dariusz",
+  "lastName": "Stefanczyk",
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### Krok 2 - confirm token z linka z rejestracji
+GET {{registerRequest.response.body.confirmLink}} HTTP/1.1
+
+### Krok 3 - login, z odpowiedzi bierzemy token
+# @name loginRequest
+POST {{baseUrl}}/api/user/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### GET /api/profile - user profile data
+GET {{baseUrl}}/api/profile HTTP/1.1
+Authorization: Bearer {{loginRequest.response.body.token}}
+
+### PATCH /api/profile - update profile data, not email
+PATCH {{baseUrl}}/api/profile HTTP/1.1
+Authorization: Bearer {{loginRequest.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "NoweImie",
+  "lastName": "NoweNazwisko"
+}
+
+### POST /api/profile - upload profile image
+POST {{baseUrl}}/api/profile HTTP/1.1
+Authorization: Bearer {{loginRequest.response.body.token}}
+Content-Type: multipart/form-data; boundary=----FormBoundary1234
+
+------FormBoundary1234
+Content-Disposition: form-data; name="file"; filename="user.png"
+Content-Type: image/png
+
+< ./user.png
+
+------FormBoundary1234--
+
+### GET profile.png - original profile image
+GET {{baseUrl}}/api/getimage/profile/{{userEmail}}/profile.png HTTP/1.1
+
+### GET profile-cropped-square.png
+GET {{baseUrl}}/api/getimage/profile/{{userEmail}}/profile-cropped-square.png HTTP/1.1
+
+### GET profile-cropped-rounded.png
+GET {{baseUrl}}/api/getimage/profile/{{userEmail}}/profile-cropped-rounded.png HTTP/1.1
+
+### GET profile-cropped-rounded-with-border.png
+GET {{baseUrl}}/api/getimage/profile/{{userEmail}}/profile-cropped-rounded-with-border.png HTTP/1.1
+
+### GET profile-cropped-square-with-gradient.png
+GET {{baseUrl}}/api/getimage/profile/{{userEmail}}/profile-cropped-square-with-gradient.png HTTP/1.1
+
+### GET profile-cropped-square-with-letters.png
+GET {{baseUrl}}/api/getimage/profile/{{userEmail}}/profile-cropped-square-with-letters.png HTTP/1.1
+
+### GET profile-cropped-square-with-pattern.png
+GET {{baseUrl}}/api/getimage/profile/{{userEmail}}/profile-cropped-square-with-pattern.png HTTP/1.1
+
+### POST /api/profile/logout - logout profile token
+POST {{baseUrl}}/api/profile/logout HTTP/1.1
+Authorization: Bearer {{loginRequest.response.body.token}}

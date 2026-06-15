@@ -1,0 +1,13 @@
+### 1. Test BROADCAST (otwórz http://localhost:3000/subscribe w kilku kartach przegladarki)
+POST http://localhost:3000/send
+
+"Wiadomość widoczna wszędzie!"
+
+### 2. Test UNICAST (otwórz http://localhost:4000/subscribe i sprawdź ID w karcie)
+POST http://localhost:4000/send
+Content-Type: application/json
+
+{
+ "to": "ID-WPISZ_NUMER",
+ "msg": "To widzi tylko wybrana osoba"
+}

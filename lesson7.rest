@@ -1,0 +1,77 @@
+@baseUrl = http://127.0.0.1:3000
+@userEmail1 = dareks59@tl.krakow.pl
+@userEmail2 = dareks60@tl.krakow.pl
+@userPassword = password
+
+### Krok 1 - rejestracja usera 1
+# @name registerUser1
+POST {{baseUrl}}/api/user/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Dariusz",
+  "lastName": "Stefanczyk",
+  "email": "{{userEmail1}}",
+  "password": "{{userPassword}}"
+}
+
+### Krok 2 - confirm usera 1
+GET {{registerUser1.response.body.confirmLink}} HTTP/1.1
+
+### Krok 3 - login usera 1, w odpowiedzi jest sse_stream_test_link
+# @name loginUser1
+POST {{baseUrl}}/api/user/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "{{userEmail1}}",
+  "password": "{{userPassword}}"
+}
+
+### Krok 4 - rejestracja usera 2
+# @name registerUser2
+POST {{baseUrl}}/api/user/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Anna",
+  "lastName": "Nowak",
+  "email": "{{userEmail2}}",
+  "password": "{{userPassword}}"
+}
+
+### Krok 5 - confirm usera 2
+GET {{registerUser2.response.body.confirmLink}} HTTP/1.1
+
+### Krok 6 - login usera 2, w odpowiedzi jest drugi sse_stream_test_link
+# @name loginUser2
+POST {{baseUrl}}/api/user/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "{{userEmail2}}",
+  "password": "{{userPassword}}"
+}
+
+### Krok 7 - subskrypcja SSE usera 1
+# Tego nie testujemy REST Clientem. Otworz w przegladarce:
+# {{baseUrl}}/api/notifications/subscribe?token={{loginUser1.response.body.token}}
+
+### Krok 8 - subskrypcja SSE usera 2
+# Tego nie testujemy REST Clientem. Otworz w drugiej karcie:
+# {{baseUrl}}/api/notifications/subscribe?token={{loginUser2.response.body.token}}
+
+### POST /api/notifications/send - unicast do konkretnego usera
+POST {{baseUrl}}/api/notifications/send HTTP/1.1
+Content-Type: application/json
+
+{
+  "to": "{{userEmail1}}",
+  "msg": "To jest wiadomosc prywatna widoczna tylko w jednej karcie!"
+}
+
+### POST /api/notifications/send-to-all - broadcast do wszystkich
+POST {{baseUrl}}/api/notifications/send-to-all HTTP/1.1
+Content-Type: text/plain
+
+Wiadomosc widoczna wszedzie!

@@ -1,0 +1,42 @@
+@baseUrl = http://127.0.0.1:3000
+@userEmail = janusz@test.pl
+@userPassword = tajne1234
+
+### POST /api/user/register - register user
+# @name registerRequest
+POST {{baseUrl}}/api/user/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Janusz",
+  "lastName": "Kowal",
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### GET /api/user/confirm/<token> - confirm account
+GET {{registerRequest.response.body.confirmLink}} HTTP/1.1
+
+### POST /api/user/login - login and get token
+# @name loginRequest
+POST {{baseUrl}}/api/user/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### POST /api/user/auth - test authorized request
+POST {{baseUrl}}/api/user/auth HTTP/1.1
+Authorization: Bearer {{loginRequest.response.body.token}}
+
+### GET /api/user - all users
+GET {{baseUrl}}/api/user HTTP/1.1
+
+### POST /api/user/logout - blacklist token
+POST {{baseUrl}}/api/user/logout HTTP/1.1
+Authorization: Bearer {{loginRequest.response.body.token}}
+
+### GET /api/user/blacklist - show blacklisted tokens
+GET {{baseUrl}}/api/user/blacklist HTTP/1.1
